@@ -1,0 +1,20 @@
+C:\Users\alkac\Desktop\Dev\Chatbot-GM\venv\Lib\site-packages\langchain_core\_api\deprecation.py:26: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+================================================================================
+RAG CHUNK RETRIEVAL DIAGNOSTIC
+================================================================================
+
+1. Initializing RAG service...
+Loading existing FAISS index...
+FAISS index loaded successfully
+Traceback (most recent call last):
+  File "C:\Users\alkac\Desktop\Dev\Chatbot-GM\diagnose_rag.py", line 115, in <module>
+    test_rag_retrieval()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\alkac\Desktop\Dev\Chatbot-GM\diagnose_rag.py", line 30, in test_rag_retrieval
+    print("   \u2713 RAG service initialized")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alkac\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 3: character maps to <undefined>

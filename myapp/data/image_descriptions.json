@@ -1,0 +1,57 @@
+{
+  "bp1_map_pocket_clearance.png": {
+    "title": "Bp1 Map Pocket Clearance",
+    "description": "Imagen técnica: bp1_map_pocket_clearance.png",
+    "keywords": "bp1, map, pocket, clearance"
+  },
+  "bp2_trim_foot_zones.png": {
+    "title": "Bp2 Trim Foot Zones",
+    "description": "Imagen técnica: bp2_trim_foot_zones.png",
+    "keywords": "bp2, trim, foot, zones"
+  },
+  "bp3_attachment.png": {
+    "title": "Bp3 Attachment",
+    "description": "Imagen técnica: bp3_attachment.png",
+    "keywords": "bp3, attachment"
+  },
+  "bp3_handle_zone.png": {
+    "title": "Bp3 Handle Zone",
+    "description": "Imagen técnica: bp3_handle_zone.png",
+    "keywords": "bp3, handle, zone"
+  },
+  "bp3_scope.png": {
+    "title": "Bp3 Scope",
+    "description": "Imagen técnica: bp3_scope.png",
+    "keywords": "bp3, scope"
+  },
+  "bp4_pull_cup.png": {
+    "title": "Bp4 Pull Cup",
+    "description": "Imagen técnica: bp4_pull_cup.png",
+    "keywords": "bp4, pull, cup"
+  },
+  "bp5_buckle_location.png": {
+    "title": "Bp5 Buckle Location",
+    "description": "Imagen técnica: bp5_buckle_location.png",
+    "keywords": "bp5, buckle, location"
+  },
+  "bp5_latch_gap.png": {
+    "title": "Bp5 Latch Gap",
+    "description": "Imagen técnica: bp5_latch_gap.png",
+    "keywords": "bp5, latch, gap"
+  },
+  "bp6_label_location.png": {
+    "title": "Bp6 Label Location",
+    "description": "Imagen técnica: bp6_label_location.png",
+    "keywords": "bp6, label, location"
+  },
+  "bp7_export_coverage.png": {
+    "title": "Bp7 Export Coverage",
+    "description": "Imagen técnica: bp7_export_coverage.png",
+    "keywords": "bp7, export, coverage"
+  },
+  "bp7_rack_transport.png": {
+    "title": "Bp7 Rack Transport",
+    "description": "Imagen técnica: bp7_rack_transport.png",
+    "keywords": "bp7, rack, transport"
+  }
+}

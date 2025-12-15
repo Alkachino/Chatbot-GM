@@ -1,0 +1,346 @@
+C:\Users\alkac\Desktop\Dev\Chatbot-GM\venv\Lib\site-packages\langchain_core\_api\deprecation.py:26: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+================================================================================
+TESTING NEW PDF RETRIEVAL
+================================================================================
+
+1. Initializing RAG service...
+Loading existing FAISS index...
+FAISS index loaded successfully
+   [OK] RAG service initialized
+
+================================================================================
+QUERY: 'dragons'
+================================================================================
+
+Retrieved 8 chunks:
+
+[DRAGONS] Chunk 1:
+  Score: 1.3034
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: TÍTULO: GUÍA OFICIAL PARA EL CUIDADO DEL DRAGÓN PYRO-DOMÉSTICO (Clase A) 
+AUTOR: Ministerio de Criaturas Mágicas FECHA: 15 de Enero de 2025 
+CLASIFICA...
+
+[DRAGONS] Chunk 2:
+  Score: 1.4376
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: "Congestión de Llama" , lo cual es fatal. 
+3. HÁBITAT Y TEMPERATURA El recinto del dragón debe cumplir con especificaciones 
+térmicas estrictas. 
+• Te...
+
+[GM-BP] Chunk 3:
+  Score: 1.9779
+  Source: GM-bp.pdf
+  Page: 0
+  Preview: DISCLAIMER 
+ 
+This document contains proprietary information to General Motors exempt from public disclosure 
+and shared only under a binding non-disc...
+
+[GM-BP] Chunk 4:
+  Score: 2.0244
+  Source: GM-bp.pdf
+  Page: 6
+  Preview: Best Practice 6 
+BP Title: Door trim label location 
+Abstract: a tag or identifying mark that is attached to a product or container to provide informa...
+
+[GM-BP] Chunk 5:
+  Score: 2.0308
+  Source: GM-bp.pdf
+  Page: 4
+  Preview: Best Practice 4 
+ 
+BP Title: Door Trim Pull Cup Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface...
+
+[GM-BP] Chunk 6:
+  Score: 2.0441
+  Source: GM-bp.pdf
+  Page: 3
+  Preview: Best Practice 3 
+BP Title: Door Trim Pull Handle Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interfac...
+
+[GM-BP] Chunk 7:
+  Score: 2.0508
+  Source: GM-bp.pdf
+  Page: 7
+  Preview: Best Practice 7 
+BP Title: Protective Tape Strategy 
+Abstract: This Best Practice provides Protective Tape Application and Validation requirements to ...
+
+[GM-BP] Chunk 8:
+  Score: 2.1091
+  Source: GM-bp.pdf
+  Page: 2
+  Preview: Best Practice 2 
+BP Title: Interior Trim/Side Closures Interface - Door Trim "Trim Foot" Criteria 
+Abstract: The Door Trim "Trim Foot" or the perimete...
+
+Summary for query 'dragons':
+  Dragons PDF found: True
+  GM-BP PDF found: True
+
+================================================================================
+QUERY: 'que hay en el documento de dragons'
+================================================================================
+
+Retrieved 8 chunks:
+
+[DRAGONS] Chunk 1:
+  Score: 0.9341
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: "Congestión de Llama" , lo cual es fatal. 
+3. HÁBITAT Y TEMPERATURA El recinto del dragón debe cumplir con especificaciones 
+térmicas estrictas. 
+• Te...
+
+[DRAGONS] Chunk 2:
+  Score: 1.1804
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: TÍTULO: GUÍA OFICIAL PARA EL CUIDADO DEL DRAGÓN PYRO-DOMÉSTICO (Clase A) 
+AUTOR: Ministerio de Criaturas Mágicas FECHA: 15 de Enero de 2025 
+CLASIFICA...
+
+[GM-BP] Chunk 3:
+  Score: 1.7569
+  Source: GM-bp.pdf
+  Page: 0
+  Preview: DISCLAIMER 
+ 
+This document contains proprietary information to General Motors exempt from public disclosure 
+and shared only under a binding non-disc...
+
+[GM-BP] Chunk 4:
+  Score: 2.0037
+  Source: GM-bp.pdf
+  Page: 7
+  Preview: Best Practice 7 
+BP Title: Protective Tape Strategy 
+Abstract: This Best Practice provides Protective Tape Application and Validation requirements to ...
+
+[GM-BP] Chunk 5:
+  Score: 2.0173
+  Source: GM-bp.pdf
+  Page: 6
+  Preview: Best Practice 6 
+BP Title: Door trim label location 
+Abstract: a tag or identifying mark that is attached to a product or container to provide informa...
+
+[GM-BP] Chunk 6:
+  Score: 2.0343
+  Source: GM-bp.pdf
+  Page: 1
+  Preview: Best Practice 1 
+BP Title: Door Trim Map Pocket to Seat Side Clearance 
+Abstract: This is an integration/design KPAC for the clearance required betwee...
+
+[GM-BP] Chunk 7:
+  Score: 2.0505
+  Source: GM-bp.pdf
+  Page: 5
+  Preview: Best Practice 5 
+ 
+BP Title: Door trim to seat belt Interface requirements 
+Abstract: Review of compliance of clearance requirements at the Interface ...
+
+[GM-BP] Chunk 8:
+  Score: 2.0680
+  Source: GM-bp.pdf
+  Page: 4
+  Preview: Best Practice 4 
+ 
+BP Title: Door Trim Pull Cup Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface...
+
+Summary for query 'que hay en el documento de dragons':
+  Dragons PDF found: True
+  GM-BP PDF found: True
+
+================================================================================
+QUERY: 'test doc dragons'
+================================================================================
+
+Retrieved 8 chunks:
+
+[DRAGONS] Chunk 1:
+  Score: 1.4523
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: TÍTULO: GUÍA OFICIAL PARA EL CUIDADO DEL DRAGÓN PYRO-DOMÉSTICO (Clase A) 
+AUTOR: Ministerio de Criaturas Mágicas FECHA: 15 de Enero de 2025 
+CLASIFICA...
+
+[DRAGONS] Chunk 2:
+  Score: 1.6050
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: "Congestión de Llama" , lo cual es fatal. 
+3. HÁBITAT Y TEMPERATURA El recinto del dragón debe cumplir con especificaciones 
+térmicas estrictas. 
+• Te...
+
+[GM-BP] Chunk 3:
+  Score: 1.8875
+  Source: GM-bp.pdf
+  Page: 6
+  Preview: Best Practice 6 
+BP Title: Door trim label location 
+Abstract: a tag or identifying mark that is attached to a product or container to provide informa...
+
+[GM-BP] Chunk 4:
+  Score: 1.9392
+  Source: GM-bp.pdf
+  Page: 7
+  Preview: Best Practice 7 
+BP Title: Protective Tape Strategy 
+Abstract: This Best Practice provides Protective Tape Application and Validation requirements to ...
+
+[GM-BP] Chunk 5:
+  Score: 1.9926
+  Source: GM-bp.pdf
+  Page: 2
+  Preview: Best Practice 2 
+BP Title: Interior Trim/Side Closures Interface - Door Trim "Trim Foot" Criteria 
+Abstract: The Door Trim "Trim Foot" or the perimete...
+
+[GM-BP] Chunk 6:
+  Score: 2.0172
+  Source: GM-bp.pdf
+  Page: 4
+  Preview: Best Practice 4 
+ 
+BP Title: Door Trim Pull Cup Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface...
+
+[GM-BP] Chunk 7:
+  Score: 2.0195
+  Source: GM-bp.pdf
+  Page: 0
+  Preview: DISCLAIMER 
+ 
+This document contains proprietary information to General Motors exempt from public disclosure 
+and shared only under a binding non-disc...
+
+[GM-BP] Chunk 8:
+  Score: 2.0362
+  Source: GM-bp.pdf
+  Page: 3
+  Preview: Best Practice 3 
+BP Title: Door Trim Pull Handle Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interfac...
+
+Summary for query 'test doc dragons':
+  Dragons PDF found: True
+  GM-BP PDF found: True
+
+================================================================================
+QUERY: 'dragon'
+================================================================================
+
+Retrieved 8 chunks:
+
+[DRAGONS] Chunk 1:
+  Score: 1.2824
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: TÍTULO: GUÍA OFICIAL PARA EL CUIDADO DEL DRAGÓN PYRO-DOMÉSTICO (Clase A) 
+AUTOR: Ministerio de Criaturas Mágicas FECHA: 15 de Enero de 2025 
+CLASIFICA...
+
+[DRAGONS] Chunk 2:
+  Score: 1.4191
+  Source: Test Doc Dragons.pdf
+  Page: 0
+  Preview: "Congestión de Llama" , lo cual es fatal. 
+3. HÁBITAT Y TEMPERATURA El recinto del dragón debe cumplir con especificaciones 
+térmicas estrictas. 
+• Te...
+
+[GM-BP] Chunk 3:
+  Score: 1.9434
+  Source: GM-bp.pdf
+  Page: 6
+  Preview: Best Practice 6 
+BP Title: Door trim label location 
+Abstract: a tag or identifying mark that is attached to a product or container to provide informa...
+
+[GM-BP] Chunk 4:
+  Score: 1.9793
+  Source: GM-bp.pdf
+  Page: 4
+  Preview: Best Practice 4 
+ 
+BP Title: Door Trim Pull Cup Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface...
+
+[GM-BP] Chunk 5:
+  Score: 1.9882
+  Source: GM-bp.pdf
+  Page: 3
+  Preview: Best Practice 3 
+BP Title: Door Trim Pull Handle Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interfac...
+
+[GM-BP] Chunk 6:
+  Score: 2.0010
+  Source: GM-bp.pdf
+  Page: 2
+  Preview: Best Practice 2 
+BP Title: Interior Trim/Side Closures Interface - Door Trim "Trim Foot" Criteria 
+Abstract: The Door Trim "Trim Foot" or the perimete...
+
+[GM-BP] Chunk 7:
+  Score: 2.0175
+  Source: GM-bp.pdf
+  Page: 7
+  Preview: Best Practice 7 
+BP Title: Protective Tape Strategy 
+Abstract: This Best Practice provides Protective Tape Application and Validation requirements to ...
+
+[GM-BP] Chunk 8:
+  Score: 2.0227
+  Source: GM-bp.pdf
+  Page: 0
+  Preview: DISCLAIMER 
+ 
+This document contains proprietary information to General Motors exempt from public disclosure 
+and shared only under a binding non-disc...
+
+Summary for query 'dragon':
+  Dragons PDF found: True
+  GM-BP PDF found: True
+
+================================================================================
+ANALYZING ALL CHUNKS IN INDEX
+================================================================================
+
+Total chunks retrieved: 10
+Dragons PDF chunks: 2
+GM-BP PDF chunks: 8
+
+Dragons PDF content preview:
+
+  Chunk 1 (score: 1.9384):
+  "Congestión de Llama" , lo cual es fatal. 
+3. HÁBITAT Y TEMPERATURA El recinto del dragón debe cumplir con especificaciones 
+térmicas estrictas. 
+• Temperatura Mínima: El nido nunca debe bajar de los 85°C. Si baja de esta 
+temperatura, el dragón entrará en hibernación irreversible. 
+• Material de Ca...
+
+  Chunk 2 (score: 1.9712):
+  TÍTULO: GUÍA OFICIAL PARA EL CUIDADO DEL DRAGÓN PYRO-DOMÉSTICO (Clase A) 
+AUTOR: Ministerio de Criaturas Mágicas FECHA: 15 de Enero de 2025 
+CLASIFICACIÓN: USO CIVIL 
+1. INTRODUCCIÓN Este documento describe los protocolos de seguridad 
+obligatorios para la tenencia de dragones de fuego en zonas resi...
+
+================================================================================

@@ -181,8 +181,6 @@
         margin-bottom: 1rem;
       }
 
-
-
       /* Messages */
       .message {
         max-width: 85%;
@@ -413,7 +411,6 @@
         }
       }
 
-
       ::-webkit-scrollbar-track {
         background: #f1f5f9;
       }
@@ -587,7 +584,7 @@
         right: 0;
         border-radius: 3px 0 0 3px;
       }
-      
+
       .prev-slide {
         left: 0;
       }
@@ -675,7 +672,7 @@
       <a class="next-slide">&#10095;</a>
       <div class="modal-content-wrapper">
         <div class="modal-image-container">
-          <img class="modal-content" id="modal-image">
+          <img class="modal-content" id="modal-image" />
           <div id="modal-title" class="caption"></div>
         </div>
         <div id="modal-description" class="description"></div>
@@ -687,7 +684,7 @@
         const chatDisplay = document.getElementById("chat-display");
         const userInput = document.getElementById("user-input");
         const sendBtn = document.getElementById("send-btn");
-        
+
         // Modal elements
         const modal = document.getElementById("image-modal");
         const modalImg = document.getElementById("modal-image");
@@ -704,30 +701,31 @@
 
         // --- Modal Logic ---
         function openModal(gallery, startIndex) {
-            currentGallery = gallery;
-            currentSlideIndex = startIndex;
-            modal.style.display = "block";
-            showSlide(currentSlideIndex);
+          currentGallery = gallery;
+          currentSlideIndex = startIndex;
+          modal.style.display = "block";
+          showSlide(currentSlideIndex);
         }
 
         function closeModal() {
-            modal.style.display = "none";
+          modal.style.display = "none";
         }
 
         function showSlide(index) {
-            if (index >= currentGallery.length || index < 0) {
-                return;
-            }
-            currentSlideIndex = index;
-            modalImg.src = currentGallery[index].src;
-            modalTitle.innerHTML = currentGallery[index].title;
-            modalDescription.innerHTML = currentGallery[index].description;
-            prevBtn.style.display = index === 0 ? "none" : "block";
-            nextBtn.style.display = index === currentGallery.length - 1 ? "none" : "block";
+          if (index >= currentGallery.length || index < 0) {
+            return;
+          }
+          currentSlideIndex = index;
+          modalImg.src = currentGallery[index].src;
+          modalTitle.innerHTML = currentGallery[index].title;
+          modalDescription.innerHTML = currentGallery[index].description;
+          prevBtn.style.display = index === 0 ? "none" : "block";
+          nextBtn.style.display =
+            index === currentGallery.length - 1 ? "none" : "block";
         }
 
         function changeSlide(n) {
-            showSlide(currentSlideIndex + n);
+          showSlide(currentSlideIndex + n);
         }
 
         // Modal event listeners
@@ -735,9 +733,9 @@
         prevBtn.addEventListener("click", () => changeSlide(-1));
         nextBtn.addEventListener("click", () => changeSlide(1));
         window.addEventListener("click", (event) => {
-            if (event.target == modal) {
-                closeModal();
-            }
+          if (event.target == modal) {
+            closeModal();
+          }
         });
 
         // --- Chat Logic ---
@@ -751,10 +749,13 @@
           messageDiv.className = `message ${sender}-message`;
 
           const now = new Date();
-          const timeString = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const timeString = now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
 
           let messageContentHTML = `<div class="message-text">${content}</div>`;
-          
+
           // The galleryId is now added here to the container
           if (galleryId) {
             messageDiv.dataset.galleryId = galleryId;
@@ -810,72 +811,75 @@
           try {
             const response = await fetch("/get_response/", {
               method: "POST",
-              headers: { "Content-Type": "application/json", "X-CSRFToken": getCookie("csrftoken") },
+              headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCookie("csrftoken"),
+              },
               body: JSON.stringify({ message: message }),
             });
 
             const data = await response.json();
             if (typingIndicator) chatDisplay.removeChild(typingIndicator);
 
-            if (data.text_response !== undefined) {
-                messageCount++;
-                const galleryId = `gallery-${messageCount}`;
-                let botResponseHTML = data.text_response;
-
-                if (data.images && data.images.length > 0) {
-                    botResponseHTML += `<div class="response-images-container" data-gallery-id="${galleryId}">`;
-                    data.images.forEach(image => {
-                        botResponseHTML += `
-                            <figure class="response-image-figure" data-description="${image.description}">
-                                <img src="${image.url}" alt="${image.title}" class="response-image">
-                                <figcaption>${image.title}</figcaption>
-                            </figure>
-                        `;
-                    });
-                    botResponseHTML += '</div>';
-                }
-                addMessage("bot", botResponseHTML, galleryId);
+            if (data.response !== undefined) {
+              messageCount++;
+              let botResponseHTML = data.response;
+              addMessage("bot", botResponseHTML);
             } else {
-                let errorMessage = data.response || data.error || "Respuesta inesperada del servidor.";
-                addMessage("bot", `<i class="fas fa-exclamation-triangle"></i> Error: ${errorMessage}`);
+              let errorMessage =
+                data.error || "Respuesta inesperada del servidor.";
+              addMessage(
+                "bot",
+                `<i class="fas fa-exclamation-triangle"></i> Error: ${errorMessage}`
+              );
             }
           } catch (error) {
             if (typingIndicator) chatDisplay.removeChild(typingIndicator);
-            addMessage("bot", `<i class="fas fa-exclamation-triangle"></i> Error de conexión: ${error.message}`);
+            addMessage(
+              "bot",
+              `<i class="fas fa-exclamation-triangle"></i> Error de conexión: ${error.message}`
+            );
           } finally {
             isProcessing = false;
             sendBtn.disabled = false;
             userInput.focus();
           }
         }
-        
-        chatDisplay.addEventListener('click', function(event) {
-            if (event.target.classList.contains('response-image')) {
-                const figure = event.target.closest('.response-image-figure');
-                const imageContainer = figure.closest('.response-images-container');
-                const galleryId = imageContainer.dataset.galleryId;
-                
-                const allImageFigures = document.querySelectorAll(`.response-images-container[data-gallery-id="${galleryId}"] .response-image-figure`);
-                const gallery = Array.from(allImageFigures).map(f => {
-                    const img = f.querySelector('.response-image');
-                    const caption = f.querySelector('figcaption');
-                    return {
-                        src: img.src,
-                        title: caption.textContent,
-                        description: f.dataset.description
-                    };
-                });
-                
-                const clickedImageSrc = event.target.src;
-                const clickedImageIndex = gallery.findIndex(img => img.src === clickedImageSrc);
 
-                openModal(gallery, clickedImageIndex);
-            }
+        chatDisplay.addEventListener("click", function (event) {
+          if (event.target.classList.contains("response-image")) {
+            const figure = event.target.closest(".response-image-figure");
+            const imageContainer = figure.closest(".response-images-container");
+            const galleryId = imageContainer.dataset.galleryId;
+
+            const allImageFigures = document.querySelectorAll(
+              `.response-images-container[data-gallery-id="${galleryId}"] .response-image-figure`
+            );
+            const gallery = Array.from(allImageFigures).map((f) => {
+              const img = f.querySelector(".response-image");
+              const caption = f.querySelector("figcaption");
+              return {
+                src: img.src,
+                title: caption.textContent,
+                description: f.dataset.description,
+              };
+            });
+
+            const clickedImageSrc = event.target.src;
+            const clickedImageIndex = gallery.findIndex(
+              (img) => img.src === clickedImageSrc
+            );
+
+            openModal(gallery, clickedImageIndex);
+          }
         });
 
         sendBtn.addEventListener("click", sendMessage);
         userInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
         });
 
         function getCookie(name) {
@@ -885,7 +889,9 @@
             for (let i = 0; i < cookies.length; i++) {
               const cookie = cookies[i].trim();
               if (cookie.substring(0, name.length + 1) === name + "=") {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                cookieValue = decodeURIComponent(
+                  cookie.substring(name.length + 1)
+                );
                 break;
               }
             }
@@ -896,12 +902,13 @@
         let welcomeHidden = false;
         function hideWelcomeMessage() {
           if (!welcomeHidden) {
-            const welcomeContainer = document.getElementById("welcome-container");
+            const welcomeContainer =
+              document.getElementById("welcome-container");
             const chatDisplay = document.getElementById("chat-display");
             if (welcomeContainer) {
-                welcomeContainer.style.opacity = '0';
-                welcomeContainer.style.pointerEvents = 'none';
-                chatDisplay.style.opacity = '1';
+              welcomeContainer.style.opacity = "0";
+              welcomeContainer.style.pointerEvents = "none";
+              chatDisplay.style.opacity = "1";
             }
             welcomeHidden = true;
           }

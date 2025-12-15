@@ -1,0 +1,125 @@
+C:\Users\alkac\Desktop\Dev\Chatbot-GM\venv\Lib\site-packages\langchain_core\_api\deprecation.py:26: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+================================================================================
+RAG CHUNK RETRIEVAL DIAGNOSTIC
+================================================================================
+
+1. Initializing RAG service...
+Loading existing FAISS index...
+FAISS index loaded successfully
+   [OK] RAG service initialized
+
+2. Testing query: 'cuales son las consecuencias de no cumplir con la best practice 1'
+--------------------------------------------------------------------------------
+
+3. Retrieved 8 chunks:
+--------------------------------------------------------------------------------
+
+Chunk 1:
+  Score: 1.8164
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 7
+  Preview: Best Practice 7 
+BP Title: Protective Tape Strategy 
+Abstract: This Best Practice provides Protective Tape Application and Validation requirements to address 
+the failure modes related to appearance d...
+
+Chunk 2:
+  Score: 1.8204
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 5
+  Preview: Best Practice 5 
+ 
+BP Title: Door trim to seat belt Interface requirements 
+Abstract: Review of compliance of clearance requirements at the Interface Door trim to Seat belt Latch for 
+all seat positio...
+
+Chunk 3:
+  Score: 1.9073
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 4
+  Preview: Best Practice 4 
+ 
+BP Title: Door Trim Pull Cup Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface pull cup to sheet metal. This Best 
+Practice appl...
+
+Chunk 4:
+  Score: 1.9402
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 0
+  Preview: DISCLAIMER 
+ 
+This document contains proprietary information to General Motors exempt from public disclosure 
+and shared only under a binding non-disclosure agreement between UEAMex and General Motors...
+
+Chunk 5:
+  Score: 1.9535
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 3
+  Preview: Best Practice 3 
+BP Title: Door Trim Pull Handle Interface to Sheet Metal 
+Abstract: This best practice describes the design criteria for the interface pull handle to sheet metal. This 
+Best Practice ...
+
+Chunk 6:
+  Score: 1.9545
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 2
+  Preview: Best Practice 2 
+BP Title: Interior Trim/Side Closures Interface - Door Trim "Trim Foot" Criteria 
+Abstract: The Door Trim "Trim Foot" or the perimeter extension of the Door Trim that provides a seati...
+
+Chunk 7:
+  Score: 1.9641
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 1
+  Preview: Best Practice 1 
+BP Title: Door Trim Map Pocket to Seat Side Clearance 
+Abstract: This is an integration/design KPAC for the clearance required between door trim panel primary 
+storage compartments (m...
+
+Chunk 8:
+  Score: 1.9808
+  Source: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data\GM-bp.pdf
+  Page: 6
+  Preview: Best Practice 6 
+BP Title: Door trim label location 
+Abstract: a tag or identifying mark that is attached to a product or container to provide information about it  
+Criteria:  
+Label shall be located...
+
+================================================================================
+4. SUMMARY:
+--------------------------------------------------------------------------------
+Best Practices found in top 10 chunks: [1, 2, 3, 4, 5, 6, 7]
+Missing Best Practices: []
+
+================================================================================
+5. Testing broader query to find all best practices...
+--------------------------------------------------------------------------------
+
+Best Practices found in top 20 chunks:
+  [OK] BP1: Found 1 times
+      - Page 1, Score: 1.8053
+  [OK] BP2: Found 1 times
+      - Page 2, Score: 1.7882
+  [OK] BP3: Found 1 times
+      - Page 3, Score: 1.9348
+  [OK] BP4: Found 1 times
+      - Page 4, Score: 1.8786
+  [OK] BP5: Found 1 times
+      - Page 5, Score: 1.6387
+  [OK] BP6: Found 1 times
+      - Page 6, Score: 1.7140
+  [OK] BP7: Found 1 times
+      - Page 7, Score: 1.5139
+
+================================================================================
+6. RAG Configuration:
+--------------------------------------------------------------------------------
+  Chunk size: 1000
+  Chunk overlap: 200
+  Data directory: C:\Users\alkac\Desktop\Dev\Chatbot-GM\myapp\data
+
+================================================================================
