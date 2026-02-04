@@ -1,9 +1,10 @@
 import os
 import json
+import requests
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from huggingface_hub import InferenceClient
+from django.conf import settings
 from dotenv import load_dotenv
 from .utils.rag_service import RAGService
 
@@ -26,11 +27,6 @@ def get_bot_response(request):
     
     if request.method == 'POST':
         try:
-            # Verificar configuración
-            hf_token = os.getenv('HF_API_TOKEN')
-            if not hf_token:
-                return JsonResponse({'response': "Error: Token de API no configurado"})
-
             # Initialize RAG service if not already done
             if rag_service is None:
                 try:
@@ -58,10 +54,7 @@ def get_bot_response(request):
 
 
             
-            # Generar respuesta con el modelo
-            client = InferenceClient(provider="nebius", api_key=hf_token)
-            
-            # Simplified prompt - no need to ask LLM to select images
+            # Generar respuesta con Ollama
             prompt = f"""Basándote SOLO en el siguiente contexto, responde la pregunta del usuario.
 
 CONTEXTO:
@@ -71,15 +64,45 @@ PREGUNTA: {user_message}
 
 Respuesta:"""
             
-            response = client.chat.completions.create(
-                model="deepseek-ai/DeepSeek-V3-0324",
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=600,
-                temperature=0.3,
-                top_p=0.9
-            )
+            # Preparar el payload para Ollama
+            payload = {
+                "model": settings.OLLAMA_MODEL,
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ],
+                "stream": False,
+                "options": {
+                    "temperature": 0.3,
+                    "top_p": 0.9,
+                    "num_predict": 600
+                }
+            }
             
-            text_response = response.choices[0].message.content
+            # Realizar petición a Ollama
+            try:
+                response = requests.post(
+                    settings.OLLAMA_API_URL,
+                    json=payload,
+                    timeout=30
+                )
+                response.raise_for_status()
+                
+                # Extraer la respuesta
+                ollama_response = response.json()
+                text_response = ollama_response['message']['content']
+                
+            except requests.exceptions.ConnectionError:
+                return JsonResponse({
+                    'response': "Error: No se puede conectar con Ollama. Por favor verifica que Ollama esté corriendo en tu máquina."
+                })
+            except requests.exceptions.Timeout:
+                return JsonResponse({
+                    'response': "Error: La solicitud a Ollama tardó demasiado tiempo. Intenta de nuevo."
+                })
+            except requests.exceptions.RequestException as e:
+                return JsonResponse({
+                    'response': f"Error al comunicarse con Ollama: {str(e)}"
+                })
 
             return JsonResponse({'response': text_response})
             
