@@ -106,3 +106,6 @@ if not DEBUG:
 # Ollama Configuration
 OLLAMA_API_URL = os.getenv('OLLAMA_API_URL', 'http://localhost:11434/api/chat')
 OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'deepseek-r1:8b')
+
+# RAG Configuration
+SIMILARITY_THRESHOLD = float(os.getenv('SIMILARITY_THRESHOLD', '1.2'))

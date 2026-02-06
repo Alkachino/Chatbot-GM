@@ -5,19 +5,21 @@
 
 ![Interfaz del GM Best Practices Assistant](static/images/screenshots/chatbot_interface.png)
 
-_GM Best Practices Assistant - Interfaz principal mostrando las áreas de prácticas disponibles y el asistente conversacional powered by DeepSeek-V3_
+_GM Best Practices Assistant - Interfaz principal mostrando las áreas de prácticas disponibles y el asistente conversacional powered by DeepSeek-R1 (Modelo Local)_
 
 ## 📖 Descripción
 
-Un chatbot inteligente basado en Django que utiliza **Retrieval-Augmented Generation (RAG)** para responder preguntas sobre documentación de General Motors. El sistema combina búsqueda semántica con modelos de lenguaje avanzados para proporcionar respuestas precisas y contextuales.
+Un chatbot inteligente basado en Django que utiliza **Retrieval-Augmented Generation (RAG)** para responder preguntas **exclusivamente** sobre documentación de General Motors. El sistema combina búsqueda semántica con modelos de lenguaje locales (Ollama) para proporcionar respuestas precisas basadas únicamente en los documentos cargados, sin usar conocimiento general del modelo.
 
 ## 🌟 Características Principales
 
 - **RAG (Retrieval-Augmented Generation)**: Sistema de búsqueda semántica usando FAISS y LangChain
 - **Embeddings Eficientes**: Utiliza `sentence-transformers/all-MiniLM-L6-v2` para generar embeddings de alta calidad
-- **Modelo de Lenguaje Avanzado**: Integración con DeepSeek-V3 a través de HuggingFace Inference API
-- **Respuestas Multimodales**: Incluye texto e imágenes relevantes en las respuestas
-- **Interfaz Web Moderna**: UI intuitiva construida con Django
+- **Modelo de Lenguaje Local**: Integración con DeepSeek-R1:8b a través de Ollama (100% local, privado)
+- **Restricción de Respuestas**: Solo responde con información contenida en los documentos PDF cargados
+- **Verificación de Relevancia**: Sistema de similarity scores para rechazar preguntas fuera del dominio
+- **Soporte Multiidioma**: Procesa documentos en español e inglés
+- **Interfaz Web Moderna**: UI intuitiva construida con Django con tema claro/oscuro
 - **Procesamiento de PDFs**: Carga y procesa documentos PDF automáticamente
 - **Caché de Vectores**: Almacenamiento persistente del índice FAISS para respuestas rápidas
 
@@ -49,6 +51,7 @@ Chatbot-GM/
 - Python 3.8 o superior
 - pip (gestor de paquetes de Python)
 - Git
+- **Ollama** instalado ([Descargar aquí](https://ollama.com/download))
 
 ### Pasos de Instalación
 
@@ -82,14 +85,34 @@ Chatbot-GM/
    Crea un archivo `.env` en la raíz del proyecto con el siguiente contenido:
 
    ```env
-   HF_API_TOKEN=tu_token_de_huggingface
-   SECRET_KEY=tu_clave_secreta_django
+   # Django Configuration
+   DJANGO_SECRET_KEY=tu_clave_secreta_django
    DEBUG=True
+   ALLOWED_HOSTS=*
+
+   # Ollama Configuration (Modelo Local)
+   OLLAMA_API_URL=http://localhost:11434/api/chat
+   OLLAMA_MODEL=deepseek-r1:8b
+
+   # RAG Configuration
+   SIMILARITY_THRESHOLD=1.8
    ```
 
-   > **Nota**: Obtén tu token de HuggingFace en [https://huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)
+   > **Nota**: Genera una SECRET_KEY con: `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`
 
-5. **Preparar documentos**
+5. **Instalar Ollama y descargar el modelo**
+
+   ```bash
+   # Descarga Ollama desde https://ollama.com/download e instálalo
+   
+   # Descargar el modelo DeepSeek-R1:8b (~4.7 GB)
+   ollama pull deepseek-r1:8b
+   
+   # Verificar que funciona
+   ollama run deepseek-r1:8b "Hello"
+   ```
+
+6. **Preparar documentos**
 
    Coloca tus archivos PDF en el directorio `myapp/data/`:
 
@@ -98,13 +121,13 @@ Chatbot-GM/
    myapp/data/tu_documento.pdf
    ```
 
-6. **Inicializar la base de datos**
+7. **Inicializar la base de datos**
 
    ```bash
    python manage.py migrate
    ```
 
-7. **Inicializar el índice RAG**
+8. **Inicializar el índice RAG**
 
    El índice FAISS se creará automáticamente la primera vez que ejecutes el servidor. Esto puede tardar unos minutos dependiendo del tamaño de tus documentos.
 
@@ -150,25 +173,38 @@ rag_service = RAGService(
 
 ### Ajustar el Número de Documentos Recuperados
 
-En `myapp/views.py`, línea 98:
+En `myapp/views.py`, línea 50:
 
 ```python
-context, retrieved_docs = rag_service.get_relevant_context(user_message, k=3)
+context, docs_with_scores = rag_service.get_relevant_context_with_scores(user_message, k=8)
 # k = número de chunks relevantes a recuperar
 ```
 
 ### Configurar el Modelo de Lenguaje
 
-Modifica los parámetros del modelo en `myapp/views.py`:
+Modifica los parámetros del modelo en `myapp/views.py` o cambia de modelo:
 
 ```python
-response = client.chat.completions.create(
-    model="deepseek-ai/DeepSeek-V3-0324",
-    max_tokens=600,      # Tokens máximos en la respuesta
-    temperature=0.3,     # Creatividad (0.0 - 1.0)
-    top_p=0.9           # Nucleus sampling
-)
+# En .env, cambiar modelo
+OLLAMA_MODEL=llama3.2:3b  # Modelo más ligero
+
+# En views.py, ajustar parámetros
+"options": {
+    "temperature": 0.1,      # 0.0-1.0 (más bajo = más determinista)
+    "top_p": 0.9,            # Nucleus sampling
+    "num_predict": 400       # Longitud máxima de respuesta
+}
 ```
+
+### Ajustar el Umbral de Similitud
+
+En `.env`, modifica el umbral para controlar qué tan estricto es el filtro:
+
+```env
+SIMILARITY_THRESHOLD=1.8  # Valores menores = más estricto, mayores = más permisivo
+```
+
+> **Nota**: FAISS usa distancia L2 donde valores **más bajos = mayor similitud**. Ajusta según tus necesidades.
 
 ## 📚 Tecnologías Utilizadas
 
@@ -187,8 +223,9 @@ response = client.chat.completions.create(
 
 ### Modelo de IA
 
-- **DeepSeek-V3**: Modelo de lenguaje para generación de respuestas
-- **all-MiniLM-L6-v2**: Modelo de embeddings ligero y eficiente
+- **DeepSeek-R1:8b** (Ollama): Modelo de lenguaje local para generación de respuestas
+- **Ollama**: Plataforma para ejecutar modelos de lenguaje localmente
+- **all-MiniLM-L6-v2**: Modelo de embeddings ligero y eficiente (384 dimensiones)
 
 ## 🔍 Cómo Funciona el RAG
 

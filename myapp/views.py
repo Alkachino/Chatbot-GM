@@ -45,40 +45,61 @@ def get_bot_response(request):
             if not user_message:
                 return JsonResponse({'response': "Por favor ingresa una pregunta."})
 
-            # Use RAG to get relevant context
+            # Use RAG to get relevant context with similarity scores
             try:
-                context, retrieved_docs = rag_service.get_relevant_context(user_message, k=8)
-                print(f"Retrieved {len(retrieved_docs)} relevant chunks for query: {user_message}")
+                context, docs_with_scores = rag_service.get_relevant_context_with_scores(user_message, k=8)
+                print(f"Retrieved {len(docs_with_scores)} relevant chunks for query: {user_message}")
+                
+                # Log similarity scores for debugging
+                for i, (doc, score) in enumerate(docs_with_scores):
+                    print(f"  Chunk {i+1} - Similarity score: {score:.4f}")
+                
             except Exception as e:
                 return JsonResponse({'response': f"Error al buscar información: {str(e)}"})
 
+            # Check if any documents are relevant enough
+            # FAISS uses L2 distance: lower scores = higher similarity
+            if not docs_with_scores or all(score > settings.SIMILARITY_THRESHOLD for doc, score in docs_with_scores):
+                return JsonResponse({
+                    'response': "No encuentro información relevante sobre tu pregunta en los documentos disponibles. Por favor, reformula tu pregunta o consulta sobre temas relacionados con las prácticas y procedimientos de GM que están en la documentación."
+                })
 
             
-            # Generar respuesta con Ollama
-            prompt = f"""Basándote SOLO en el siguiente contexto, responde la pregunta del usuario.
+            # Generate response with Ollama using strict prompt
+            system_message = """Eres un asistente que responde EXCLUSIVAMENTE basándote en la documentación de General Motors proporcionada.
 
-CONTEXTO:
+REGLAS ESTRICTAS:
+1. SOLO responde con información que esté explícitamente en el CONTEXTO proporcionado
+2. NO uses tu conocimiento general o información externa
+3. Si el CONTEXTO no contiene información suficiente para responder, di claramente: "No encuentro información sobre esto en los documentos disponibles."
+4. NO inventes, supongas o extrapoles información
+5. Cita o parafrasea directamente del CONTEXTO cuando respondas
+6. Sé conciso y directo en tus respuestas"""
+
+            user_prompt = f"""CONTEXTO DE DOCUMENTOS:
 {context}
 
-PREGUNTA: {user_message}
+PREGUNTA DEL USUARIO:
+{user_message}
 
-Respuesta:"""
+Responde basándote ÚNICAMENTE en el CONTEXTO anterior. Si no hay información relevante, indícalo claramente."""
             
-            # Preparar el payload para Ollama
+            # Prepare payload for Ollama
             payload = {
                 "model": settings.OLLAMA_MODEL,
                 "messages": [
-                    {"role": "user", "content": prompt}
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": user_prompt}
                 ],
                 "stream": False,
                 "options": {
-                    "temperature": 0.3,
+                    "temperature": 0.1,  # More deterministic, less creative
                     "top_p": 0.9,
-                    "num_predict": 600
+                    "num_predict": 400   # More concise responses
                 }
             }
             
-            # Realizar petición a Ollama
+            # Make request to Ollama
             try:
                 response = requests.post(
                     settings.OLLAMA_API_URL,
@@ -87,7 +108,7 @@ Respuesta:"""
                 )
                 response.raise_for_status()
                 
-                # Extraer la respuesta
+                # Extract response
                 ollama_response = response.json()
                 text_response = ollama_response['message']['content']
                 
